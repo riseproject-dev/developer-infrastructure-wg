@@ -8,6 +8,43 @@
 
 ---
 
+## 2026-12-03 — Bi-Weekly Developer Tooling WG (Nov 21 – Dec 4)
+
+### 1. Meeting Schedule
+* **Alternating time slots:** The WG meeting now alternates every 4 weeks between Thursday 16:00 UTC and an APAC-friendly Thursday 06:00 UTC slot. The `2026-12-31` meeting is cancelled.
+
+### 2. Build Farm & Runners
+* **GCC pre-commit CI:** [`riseproject-dev/gcc-precommit-ci`](https://github.com/riseproject-dev/gcc-precommit-ci) was reworked on `2026-11-20` and `2026-11-21`: patch builds run isolated from the reporting jobs, only RISC-V patches are tested, and verified regressions are reported to Patchwork as a pilot.
+* **GitHub-hosted larger runners:** Waiting on the enrolment of `riseproject-dev` in GitHub's nonprofit program. Until then the Android builds stay on their current x86 builder.
+* **`riscv-runner`:** The first Zhihe A210 node joined the production fleet on `2026-12-01`; see the [Developer Cloud log](../developer-cloud/2026_weekly_progress.md).
+* **Yocto x86 builder:** No change at the meeting; on `2026-12-09` the host was reported on Debian 13 and is being renamed `rise-yocto-ci-1`.
+
+### 3. Developer Cloud Hosting Model
+* **Working assumption for now:** A hosting provider supplies rack space, power and networking. What runs inside the rack is operated by the Developer Tooling WG. A requirements document for hosting providers is in review, and an operations document is to follow.
+
+### 4. Documentation & Open Questions
+* **Status tracking:** Status pages and progress logs live in this repository since `2026-11-20`.
+* **Kernel CI on the Developer Cloud:** Members were asked for interest and for other CI workloads to bring up next.
+
+---
+
+## 2026-11-19 — Bi-Weekly Developer Tooling WG (Nov 16–20)
+
+### 1. Build Farm & Runners
+* **GCC CI migration:** Post-commit and pre-commit runners are moving from personal repositories to `riseproject-dev`, with a pilot runner on `rise-gcc-ci-07`.
+* **Compiler fuzzer hosts (`2`):** Still idle. To decide: restart the fuzzers under `riseproject-dev`, or reuse the hosts for LLVM CI.
+* **Yocto x86 builder:** `rise-python-ci-1` gets a fresh Debian install in place (agreed `2026-11-18`), so the server is not deleted and recreated.
+* **GitHub-hosted larger runners:** Approved on `2026-11-12`; waiting on the enrolment of `riseproject-dev` in GitHub's nonprofit program.
+
+### 2. Developer Cloud
+* **Naming:** "Developer Cloud" covers both the OSU-OSL boards and the bare-metal servers. The `board-farm` repository was renamed `developer-cloud` on `2026-11-11`.
+* **Details:** See the [Developer Cloud log](../developer-cloud/2026_weekly_progress.md) entry for `2026-11-18`.
+
+### 3. Documentation
+* **Status pages proposed:** Public status pages and progress logs for the Build Farm and the Developer Cloud were presented; addresses, pricing, contracts and recordings stay out of them.
+
+---
+
 ## 2026-11-12 — RISE Governing Board Deep Dive & Infrastructure Decisions (Nov 11–13)
 
 ### 1. Developer Tooling Deep Dive & 2027 Budget Approvals

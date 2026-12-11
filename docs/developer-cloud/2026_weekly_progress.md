@@ -7,6 +7,91 @@
 
 ---
 
+## 2026-12-09 — Weekly Developer Cloud Sync (Dec 5–9)
+
+* **OSU-OSL Written Report:** [`STATUS-2026-12-09.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/status/STATUS-2026-12-09.md)
+
+### 1. Shelf 1 Bring-Up (OSU-OSL)
+* **Two boards run in the shelf:** `B2` joined `B1` in rank 1 on `2026-12-04` and booted its stock image. `B1`'s power lead moved to the first fuse channel.
+* **`B1` passed its temperature tests (`2026-12-03`):** Two 45-minute stepped-load runs without throttling, peaking at 36.9 °C on the vendor 6.6 image and 33.9 °C on the OSU-OSL `7.2.12` image.
+* **Console hub back-feed found (`2026-12-04`):** With the shelf unplugged, the USB console hub passed its host's 5 V onto the shelf's 12 V rail. A diode in the hub's feed is the planned fix; the part is not ordered yet.
+* **Next:** `B3`–`B5` (console cables are built), then `B1`–`B5` into Labgrid, then `B6`–`B10`. The fan-speed trial is deferred until `B2`–`B5` are online. No dates are set.
+* **Naming:** Shelf boards are named `s1-b01` and so on, with their own address range, separate from the bench boards.
+
+### 2. Bench Fleet, CI & Runners
+* **Bench consoles:** [`boards/zhihe-a210/exporter.yaml`](https://github.com/riseproject-dev/developer-cloud/blob/main/boards/zhihe-a210/exporter.yaml) now lists the serial console and SSH for all five bench boards (`e3fb578`, `2026-12-07`). Consoles are matched by USB port (`ID_PATH`), because the bench adapters have no unique serial numbers. Shelf 1 uses FTDI cables with unique serial numbers.
+* **Yocto nightly (`riscv/meta-riscv`):** Green from `2026-12-04` to `2026-12-08`. Since `2026-11-16`, 22 of 24 nightly runs passed; both failures (`2026-11-29`, `2026-12-03`) were in the image build step, not on the board.
+* **Android hardware test:** Every run since `2026-11-26` passed. There has been no new Android nightly since `2026-12-01`, because builds start only when the manifest changes.
+* **`riscv-runner`:** `a210-5` remains the one A210 node in production. Wider use waits for Shelf 1 boards and their M.2 drives.
+* **Yocto x86 builder:** The Hetzner host is on Debian 13 and is being renamed `rise-yocto-ci-1`. Registering its GitHub runner, with persistent `sstate` and download caches, is next.
+* **Next CI targets:** EDK2 CI is being looked at first (QEMU and containers, no flashing needed), alongside kernel CI and OpenSBI.
+* **Shelf 1 board split:** Two boards for Yocto are agreed. The current proposal for the rest is 2 Android, 4 `riscv-runner` and 2 for kernel or firmware CI; it is not final.
+
+### 3. Procurement, Documentation & Operations
+* **December orders approved (`2026-12-09`):** Rack trays for Shelves 2–10, four Labgrid exporter hosts and the GitHub runner host.
+* **M.2 drives for runner boards:** The slot takes M.2 SATA 2242 drives. 128 GB is the minimum and 256 GB is preferred if the price difference is small. OSU-OSL will compare prices before ordering, with about 50 drives as the planning figure.
+* **Documentation:** Merged [`developer-cloud#6`](https://github.com/riseproject-dev/developer-cloud/pull/6) (`riscv_hwprobe` note in the A210 checklist, `2026-12-07`) and [`developer-infrastructure-wg#3`](https://github.com/riseproject-dev/developer-infrastructure-wg/pull/3) (Developer Cloud overview page moved, Build Farm host details, `2026-12-09`). In review: [`developer-cloud#7`](https://github.com/riseproject-dev/developer-cloud/pull/7) (README and dashboard naming).
+* **Dashboard:** [`developer-cloud#8`](https://github.com/riseproject-dev/developer-cloud/issues/8) tracks the next version: shelves and racks, grouping by pool, and a CI status view.
+* **Operations:** An operations manual for the Developer Cloud is to be started, a support mailing list is being set up, and Matrix is the proposed chat channel. Secret management is still open.
+* **DFU pilot (Shelf 2):** Not started; queued behind `B1`–`B5` in Labgrid.
+* **Outreach:** The RISE Community Webinar on `2026-12-10` presents the Developer Cloud.
+
+---
+
+## 2026-12-02 — Weekly Developer Cloud Sync & Developer Tooling WG (Nov 21 – Dec 4)
+
+* **OSU-OSL Written Report:** [`STATUS-2026-12-02.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/status/STATUS-2026-12-02.md) (covers two weeks; the `2026-11-25` sync was cancelled for Thanksgiving)
+
+### 1. Shelf 1: First Board Online (OSU-OSL)
+* **`B1` booted in the shelf on `2026-12-01`:** On the shelf's own power, with console and network connected and its relay switching it on and off. This is about two weeks after the `~2026-11-18` target.
+* **Installed and working:** Both relay boards, both fan walls (fed since `2026-11-30`), the console hub and rank 1 (`2026-12-01`). The correct network cords for the relay boards arrived on `2026-11-30`.
+* **Bench findings, corrected in the model and the manual:** The fuse block's channel numbers had been read from the wrong side, so the fans and the hub moved to other channels. Each relay board numbers its relays from the power-jack end, so `B1` is on relay 8. The console hub needed longer screws.
+* **Installation manual:** [`SHELF-INSTALL-MANUAL.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/SHELF-INSTALL-MANUAL.md) now covers `B2`–`B5`.
+* **M.2 slot measured (`2026-12-03`):** The A210's M.2 B-key SATA slot takes 2242 (42 mm) drives only; recorded in OSU-OSL's [`REFERENCE.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/REFERENCE.md).
+
+### 2. CI Workloads & Runners
+* **Android warm-reboot hang fixed (`2026-11-24`):** The A210 watchdog driver was merged ([`android_kernel_common#2`](https://github.com/riseproject-dev/android_kernel_common/pull/2), [`android_kernel_device#2`](https://github.com/riseproject-dev/android_kernel_device/pull/2), [`android_device_rise#2`](https://github.com/riseproject-dev/android_device_rise/pull/2)), so a restart now does a full cold reset.
+* **Android nightly hardware test:** A scheduled flash-and-boot test runs daily on `a210-1` since `2026-11-25`. It flashes only the OS partitions and leaves the bootloader alone until remote recovery (DFU) exists. Since [`android_manifest#1`](https://github.com/riseproject-dev/android_manifest/pull/1) (`2026-12-01`) the nightly build triggers the hardware test automatically; the first automatic run passed on `2026-12-01`.
+* **`riscv-runner` on the A210:** `a210-5` joined the production runner fleet on `2026-12-01`, after [`riscv-runner#145`](https://github.com/riseproject-dev/riscv-runner/pull/145), [`#146`](https://github.com/riseproject-dev/riscv-runner/pull/146) and [`#148`](https://github.com/riseproject-dev/riscv-runner/pull/148). It serves RVV jobs from RISE's own organizations for now.
+* **Hardware onboarding policy:** The [Target Hardware Onboarding & Upstreaming Policy](https://github.com/riseproject-dev/developer-cloud/blob/main/boards/compliance-requirements.md) was merged on `2026-11-25` ([`developer-cloud#2`](https://github.com/riseproject-dev/developer-cloud/pull/2)). The Zhihe A210 is the first board with a [board page and checklist](https://github.com/riseproject-dev/developer-cloud/tree/main/boards/zhihe-a210) ([`#3`](https://github.com/riseproject-dev/developer-cloud/pull/3), `2026-12-01`); it is at Stage 1.
+* **A210 mainline:** v4 of the A210 kernel series was posted on `2026-11-20`; it is in review.
+
+### 3. Decisions & Open Items (`2026-12-02` Sync, `2026-12-03` WG Meeting)
+* **Shelf 1 board split:** Two boards for Yocto agreed. Proposed for the rest: Android, `riscv-runner`, and kernel CI or another project. Until Shelf 1 is in Labgrid, CI keeps using the bench boards.
+* **2027 planning:** OSU-OSL is preparing one consolidated 2027 estimate, including the exporter hosts, the runner host and a K3 shelf.
+* **Boards without auto power-on (20 early units):** A relay hat can press the power button; the CI change is small.
+* **Headless Android UI tests:** Dummy HDMI plugs were proposed; OSU-OSL will test one first.
+* **Dashboard:** Requested: show Shelf 1 with its boards, ports and pools.
+
+---
+
+## 2026-11-18 — Weekly Board Farm Sync & Developer Tooling WG (Nov 16–20)
+
+* **OSU-OSL Written Report:** [`STATUS-2026-11-18.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/status/STATUS-2026-11-18.md)
+
+### 1. Shelf 1 Power & Network (OSU-OSL)
+* **Power wired and tested:** At the first power-up on `2026-11-17` the supply read 12.15 V (pass range 12.0 to 12.4 V).
+* **Network:** The in-shelf switch is running and connected to OSU-OSL's network.
+* **Relay boards:** Both are wired, powered and configured (`2026-11-18`). Their network cords angled the wrong way; replacements were ordered.
+* **3D prints:** Batch 8 fits, with two misses to fix later: the deck's four legs and one fuse-plate anchor.
+* **Schedule:** `B1` under Labgrid slipped past the `~2026-11-18` target.
+
+### 2. Lab Design Decisions (`2026-11-16` to `2026-11-18`)
+* **Who runs what:** OSU-OSL runs the Labgrid controller and the rackable exporters through its configuration management. RISE owns and runs the GitHub runner host, which OSU-OSL racks.
+* **Runner host:** 32 cores, 64 GB RAM, NVMe; a refurbished machine is acceptable.
+* **Access:** No board gets a public address. Developers reach boards through a jump box.
+* **Board pools:** Yocto shares Shelf 1 (2 to 3 boards). GitHub CI runner boards (first estimate 4 to 5) stay installed long-term and each get a 128 GB or larger drive. Android on shelf boards waits for the DFU shelf.
+
+### 3. CI Workloads
+* **Yocto nightly outage and fix:** The nightly hardware test failed from `2026-11-12` to `2026-11-15` after a controller reboot changed the serial device names. Fixed with stable serial paths; green again since `2026-11-16`. The netboot tests moved to Labgrid `UBootDriver` and `ShellDriver`.
+* **Android hardware CI:** The flash-and-boot workflow and its `fastboot udp` strategy were merged (`2026-11-17`). A warm-reboot hang was traced to the missing A210 watchdog driver in the Android kernel. USB-C ADB export was added on `2026-11-18`.
+* **Android builds:** Nightly A210 and K3 builds publish `android-17-nightly` pre-releases.
+
+### 4. Documentation
+* **Status tracking moved to the WG repo:** The Build Farm and Developer Cloud status pages and 2026 progress logs were merged into [`riseproject-dev/developer-infrastructure-wg`](https://github.com/riseproject-dev/developer-infrastructure-wg) on `2026-11-20` ([`#2`](https://github.com/riseproject-dev/developer-infrastructure-wg/pull/2)). `riseproject-dev/developer-cloud` keeps code and board documentation.
+
+---
+
 ## 2026-11-11 — Weekly Board Farm Sync & Written Update (Nov 11–13)
 
 * **OSU-OSL Written Report:** [`STATUS-2026-11-11.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/status/STATUS-2026-11-11.md)
