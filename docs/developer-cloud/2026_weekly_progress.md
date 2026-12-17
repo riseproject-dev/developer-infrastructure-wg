@@ -7,6 +7,28 @@
 
 ---
 
+## 2026-12-17 — Developer Tooling WG Meeting: Decisions & Action Items
+
+* **Scope:** This entry lists the decisions and action items from the `2026-12-17` WG meeting. Progress for Dec 10–16 follows in a separate update.
+* **Blog post:** [Building the RISC-V Developer Cloud: First Boards Online and Real Silicon in CI](https://riseproject.dev/2026/12/16/building-the-risc-v-developer-cloud-first-boards-online-and-real-silicon-in-ci/) (`2026-12-16`).
+
+### 1. Decisions & Discussion
+* **Hub account:** The status hub at OSU-OSL should run under its own service account instead of a personal account. The meeting supported this; the details are still to be confirmed.
+* **Maintainer SSH keys:** Proposed: keep one list of the core maintainers' SSH public keys and install it on all Developer Cloud machines. The list also defines the core maintainer group.
+* **Hub in the data center:** Two layouts are on the table: one central hub, or one hub on each Labgrid exporter host. OSU-OSL prefers one per exporter host, because it can read each board's serial console directly. The hubs keep pushing status to the relay for now. Not decided; see [`developer-cloud#8`](https://github.com/riseproject-dev/developer-cloud/issues/8).
+* **Board access:** WG members who need access to a board should ask on the WG mailing list.
+* **RISC-V Summit North America (`2027-02-16` to `2027-02-18`, San Francisco):** An in-person Developer Cloud meetup was proposed. Who attends and who organizes it is open.
+
+### 2. Action Items
+* [ ] **WG leads:** Confirm the hub service account plan and tell OSU-OSL.
+* [ ] **WG leads, OSU-OSL:** Decide the data center hub layout ([`developer-cloud#8`](https://github.com/riseproject-dev/developer-cloud/issues/8)), then update [`developer-cloud#9`](https://github.com/riseproject-dev/developer-cloud/pull/9) to match.
+* [ ] **WG leads:** Add the blog post link to the meeting slides.
+* [ ] **Owner open:** Collect the core maintainers' SSH public keys into one list.
+* [ ] **RISE:** Give new attendees access to the WG shared drive and check that they receive the meeting invite.
+* [ ] **All:** Tell the WG whether you plan to attend the RISC-V Summit; choose a meetup organizer.
+
+---
+
 ## 2026-12-09 — Weekly Developer Cloud Sync (Dec 5–9)
 
 * **OSU-OSL Written Report:** [`STATUS-2026-12-09.md`](https://git.osuosl.org/osuosl/a210-linux/-/blob/main/docs/status/STATUS-2026-12-09.md)
